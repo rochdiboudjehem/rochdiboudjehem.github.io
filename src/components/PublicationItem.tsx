@@ -1,4 +1,5 @@
 import MoreDetails from "./MoreDetails";
+import { doiUrl } from "../cvHelpers";
 
 interface PublicationItemProps {
   authors: string;
@@ -8,7 +9,10 @@ interface PublicationItemProps {
   volume?: string;
   issue?: string;
   pages?: string;
-  link?: string;
+  /** Bare DOI, e.g. "10.1007/s10639-024-12498-1". */
+  doi?: string;
+  /** Fallback URL when there is no DOI (theses, repositories). */
+  url?: string;
   abstract?: string;
 }
 
@@ -37,9 +41,12 @@ const PublicationItem: React.FC<PublicationItemProps> = ({
   volume,
   issue,
   pages,
-  link,
+  doi,
+  url,
   abstract,
-}) => (
+}) => {
+  const link = doi ? doiUrl(doi) : url;
+  return (
   <li>
     <div className="tl-date">{year}</div>
     <div>
@@ -65,6 +72,14 @@ const PublicationItem: React.FC<PublicationItemProps> = ({
         {issue && <>({issue})</>}
         {pages && <>, {pages}</>}
       </p>
+      {link && (
+        <p className="tl-meta pub-link">
+          <i className={doi ? "ai ai-doi" : "fas fa-link"} aria-hidden="true" />{" "}
+          <a href={link} target="_blank" rel="noopener noreferrer">
+            {doi ? `doi:${doi}` : link}
+          </a>
+        </p>
+      )}
       {abstract && (
         <MoreDetails label="Abstract" className="abstract-toggle">
           <p className="abstract">{abstract}</p>
@@ -72,6 +87,7 @@ const PublicationItem: React.FC<PublicationItemProps> = ({
       )}
     </div>
   </li>
-);
+  );
+};
 
 export default PublicationItem;

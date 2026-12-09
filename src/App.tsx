@@ -12,6 +12,9 @@ import SocialMediaBlock from "./components/SocialMediaBlock";
 import SectionMenu from "./components/SectionMenu";
 import AcademicContactsBar from "./components/AcademicContactsBar";
 import ViewSwitch from "./components/ViewSwitch";
+import ProfileLinks from "./components/ProfileLinks";
+import ObfuscatedEmail from "./components/ObfuscatedEmail";
+import { sortByPeriodDesc } from "./cvHelpers";
 
 const ScrollToTop = () => {
     const [isVisible, setIsVisible] = useState(false);
@@ -114,19 +117,15 @@ function App() {
                                     <a href={`mailto:${contacts.email}`} title="Email">{contacts.email}</a>
                                 </li>
                             )}
-                            {contacts.gmail && (
+                            {contacts.gmailObfuscated && (
                                 <li>
                                     <i className="far fa-envelope" aria-hidden="true" />
-                                    <a href={`mailto:${contacts.gmail}`} title="Gmail">{contacts.gmail}</a>
-                                </li>
-                            )}
-                            {contacts.phone && (
-                                <li>
-                                    <i className="fas fa-phone" aria-hidden="true" />
-                                    <a href={`tel:${contacts.phone.replace(/[^\d+]/g, "")}`} title="Call">{contacts.phone}</a>
+                                    <ObfuscatedEmail />
                                 </li>
                             )}
                         </ul>
+
+                        <ProfileLinks />
 
                         <div className="profile__links">
                             <AcademicContactsBar />
@@ -161,7 +160,7 @@ function App() {
 
                     <CVSection id="experience" icon={icon("experience")} title="Experience">
                         <ul className="timeline">
-                            {experience.map((exp, i) => (
+                            {sortByPeriodDesc(experience).map((exp, i) => (
                                 <ExperienceItem key={i} exp={exp} />
                             ))}
                         </ul>
@@ -211,7 +210,8 @@ function App() {
                                             volume={item.volume}
                                             issue={item.issue}
                                             pages={item.pages}
-                                            link={item.link}
+                                            doi={item.doi}
+                                            url={item.url}
                                             abstract={Array.isArray(item.abstract) ? item.abstract.join(" ") : item.abstract}
                                         />
                                     ))}

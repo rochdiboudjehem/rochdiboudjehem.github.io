@@ -33,12 +33,24 @@
     <meta property="og:url" content="https://rochdiboudjehem.github.io/" />
     <meta property="og:image" content="https://rochdiboudjehem.github.io/images/profile.jpg" />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Dr. Rochdi Boudjehem CV" />
+    <meta name="twitter:description" content="Dr. Rochdi Boudjehem's Curriculum Vitae" />
+    <meta name="twitter:image" content="https://rochdiboudjehem.github.io/images/profile.jpg" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dr. Rochdi Boudjehem CV</title>
+    <!-- schema.org JSON-LD (Person + ScholarlyArticle), injected at build time by scripts/prerender.mjs -->
+    <!--app-jsonld-->
+    <!-- Without JS the expand/collapse toolbar does nothing: hide it (sections are already open). -->
+    <noscript><style>.toolbar { display: none; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Progressive enhancement: the prerendered CV ships with all <details> open (readable
+         without JS). With JS, collapse them before first paint; React then hydrates. -->
+    <script>
+      document.querySelectorAll("#root details[open]").forEach(function (d) { d.open = false; });
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

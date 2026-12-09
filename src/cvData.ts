@@ -1,29 +1,61 @@
 // import { a } from "framer-motion/client";
 // import { FaC } from "react-icons/fa6";
 
+export interface Publication {
+  authors: string;
+  year: string;
+  title: string;
+  journal: string;
+  /** Bare DOI (rendered as https://doi.org/<doi>). */
+  doi?: string;
+  /** Fallback link when there is no DOI (theses, repositories). */
+  url?: string;
+  volume: string;
+  issue: string;
+  pages: string;
+  abstract: string[];
+}
+
 export const cvData = {
   personal: {
     name: "Dr. Rochdi Boudjehem",
     title: "PhD in Computer Science",
     born: "",
     status: "",
+    // TODO(rank): the university staff page (staff.univ-guelma.dz) lists the rank as
+    // "Senior Lecturer Class B" (Maître de conférences classe B) while this CV says
+    // "Associate Professor". Decide on one wording and keep both in sync.
     position: "Associate Professor",
     department: "Computer Science Department",
     institution: "University of 8 Mai 1945 Guelma, Algeria"
   },
   contacts: {
+    // Primary contact (shown in clear text).
     email: "boudjehem.rochdi@univ-guelma.dz",
-    gmail: "rochdiboudjehem@gmail.com",
-    phone: "+213 669178674",
+    // Personal address, base64 of the reversed string, so it never appears in the
+    // prerendered HTML or as a plain string in the JS bundle. Decoded on click only.
+    gmailObfuscated: "bW9jLmxpYW1nQG1laGVqZHVvYmlkaGNvcg==",
+    // Phone number intentionally removed from the public page.
     address: "Guelma, Algeria",
     website: "https://staff.univ-guelma.dz/rochdi-boudjehem",
   },
+  // "Links" row in the header (also used for JSON-LD sameAs). Empty values are hidden.
+  profileLinks: [
+    { label: "Google Scholar", url: "https://scholar.google.com/citations?hl=en&user=CXoCLWIAAAAJ", icon: "ai ai-google-scholar" },
+    { label: "ResearchGate", url: "https://www.researchgate.net/profile/Rochdi-Boudjehem", icon: "ai ai-researchgate" },
+    { label: "Scopus", url: "https://www.scopus.com/authid/detail.uri?authorId=57468903100", icon: "ai ai-scopus" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/rochdi-boudjehem-a142a927b/", icon: "fab fa-linkedin" },
+    { label: "University page", url: "https://staff.univ-guelma.dz/rochdi-boudjehem", icon: "fas fa-building-columns" },
+    // TODO(orcid): fill in your ORCID URL; the entry stays hidden while empty.
+    // (academicAccounts.orcid below already holds https://orcid.org/0000-0002-9998-4833, check whether it is current.)
+    { label: "ORCID", url: "", icon: "ai ai-orcid" },
+  ],
   academicAccounts: {
     webOfScience: "https://www.webofscience.com/wos/author/record/ABC-4157-2021",
-    scopus: "http://scopus.com/authid/detail.uri?authorId=57468903100",
+    scopus: "https://www.scopus.com/authid/detail.uri?authorId=57468903100",
     orcid: "https://orcid.org/0000-0002-9998-4833",
     researchGate: "https://www.researchgate.net/profile/Rochdi-Boudjehem",
-    googleScholar: "https://scholar.google.com/citations?user=CXoCLWIAAAAJ&hl=en",
+    googleScholar: "https://scholar.google.com/citations?hl=en&user=CXoCLWIAAAAJ",
     semanticScholar: "https://www.semanticscholar.org/author/Rochdi-Boudjehem/2136277524",
     dblp:"https://dblp.org/pid/313/5053.html",
     academia: "https://guelma.academia.edu/RochdiBoudjehem"
@@ -76,7 +108,9 @@ export const cvData = {
             title: "Associate Professor",
             place: "Univ. Guelma",
             placeDetails: "University of 8 May 1945 Guelma, Algeria",
-            details: []
+            details: [
+                "High Performance Computing (ING 4)"
+            ]
         },
         {
             period: "2024-2025",
@@ -120,7 +154,7 @@ export const cvData = {
             elapsedTime: "15 years 5 months",
             title: "Head Engineer in Computer Science",
             place: "ODEJ of Guelma",
-            placeDetails: "Office Des Etablissments de Jeunesse de Guelma",
+            placeDetails: "Office Des Établissements de Jeunesse de Guelma",
             details: [
                 "Supervise computer hardware and software",
                 "Maintain IT systems",
@@ -297,11 +331,11 @@ export const cvData = {
                 "1. 2007: \"Gestion de pharmacie\", Dafri Ahmed, Nehili Bilal.",
                 "2. 2005: \"Conception et réalisation d\'un système d\'information pour suivi des mandatements au niveau de rectorat d\'université de Guelma\", Bazine Zouheyr, Djehem Abdelhak, Djehouchi Ramzi.",
                 "3. 2005: \"Conception et Réalisation d\'un Système d\'information pour La Gestion de Mouvement d\'Entrée et Sortie des Produits Au Sein du CIAJ -Guelma-\", Boukerche Linda, Mahmoudi Latifa, Bouras Nadjette.",
-                "4. 2005: \"Conception et Réalisation d\"un Site Web Dynamique (.ASP) Gestion Pharmaceutique\", Djedouani Nafaa, Hassani Farid, Abbas Abdelsalem.",
-                "5. 2004: \"Suivi de réclamation des dégrèvements des impôts de la wilaya de Guelma\", Kouadria Naïma, MaaÏzia Assia.",
-                "6. 2004: \"Suivi de la gestion du budget au sein du laboratoire d\"automatique et d\"informatique Guelma\", Elbir Houda, Elbir Farida, Bouchemala Samiha.",
-                "7. 2004: \"Conception et réalisation d\'un système d information de gestion du personnel au sein de l\'entreprise nationale du sucre\", Batah Razika, Kharoubi Ahleme, Fraga Houda.",
-                "8. 2003: \"Conception et réalisation d\"un système d\"information relatif à la gestion de la paie au sein de la résidence universitaire mixte de Guelma\", Ceioud Rabah, Brahmia Mahmoud, Idrissi Abdelmalik."
+                "4. 2005: \"Conception et Réalisation d'un Site Web Dynamique (.ASP) Gestion Pharmaceutique\", Djedouani Nafaa, Hassani Farid, Abbas Abdelsalem.",
+                "5. 2004: \"Suivi de réclamation des dégrèvements des impôts de la wilaya de Guelma\", Kouadria Naïma, Maaïzia Assia.",
+                "6. 2004: \"Suivi de la gestion du budget au sein du laboratoire d'automatique et d'informatique Guelma\", Elbir Houda, Elbir Farida, Bouchemala Samiha.",
+                "7. 2004: \"Conception et réalisation d\'un système d'information de gestion du personnel au sein de l\'entreprise nationale du sucre\", Batah Razika, Kharoubi Ahleme, Fraga Houda.",
+                "8. 2003: \"Conception et réalisation d'un système d'information relatif à la gestion de la paie au sein de la résidence universitaire mixte de Guelma\", Ceioud Rabah, Brahmia Mahmoud, Idrissi Abdelmalik."
             ]
         },
         // {
@@ -380,7 +414,7 @@ export const cvData = {
           year: "2026",
           title: "Data-Driven Insights into E-Learning: A Comprehensive Review of Eye-Tracking Applications in Learning Systems",
           journal: "Journal of Eye Movement Research",
-          link: "https://doi.org/10.3390/jemr19020041",
+          doi: "10.3390/jemr19020041", // verified via Crossref API
           volume: "19",
           issue: "2",
           pages: "Article 41",
@@ -393,7 +427,7 @@ export const cvData = {
           year: "2024",
           title: "An early warning system to predict dropouts inside e-learning environments",
           journal: "Education and Information Technologies",
-          link: "https://doi.org/10.1007/s10639-024-12498-1",
+          doi: "10.1007/s10639-024-12498-1",
           volume: "29",
           issue: "13",
           pages: "16365-16385",
@@ -408,7 +442,7 @@ export const cvData = {
           year: "2024",
           title: "A new approach for assessing the quality of online courses",
           journal: "Education and Information Technologies",
-          link: "https://doi.org/10.1007/s10639-023-12247-w",
+          doi: "10.1007/s10639-023-12247-w",
           volume: "29",
           issue: "11",
           pages: "13929-13956",
@@ -421,12 +455,12 @@ export const cvData = {
           year: "2021",
           title: "A new approach to identify dropout learners based on their performance-based behavior",
           journal: "JUCS - Journal of Universal Computer Science",
-          link: "https://doi.org/10.3897/jucs.74280",
+          doi: "10.3897/jucs.74280",
           volume: "27",
           issue: "10",
           pages: "1001-1025",
           abstract: [
-            "Distance learning environments are increasingly offering more comfort to both learners and teachers, allowing them to carry out their academic tasks remotely, especially in critical times where it is difficult, or even dangerous, to bring these actors together in one physical place. Nevertheless, These same environments are complaining about the massive dropout numbers among their learners. Therefore, designing new intelligent systems capable of reducing these numbers becomes imperative. This paper proposes a new approach capable of identifying and assisting endangered learners experiencing difficulties by monitoring and analyzing their behavior inside the e-learning environment. By building dynamic models to follow the learners’ current situation, the proposed approach could intervene autonomously to save learners identified as struggling. Relying on distributed artificial intelligence instead of humans to closely monitor learners within distance learning environments can be very effective when identifying struggling learners. Furthermore, targeting these learners with early enough and carefully designed interventions can reduce the number of dropouts."
+            "Distance learning environments are increasingly offering more comfort to both learners and teachers, allowing them to carry out their academic tasks remotely, especially in critical times where it is difficult, or even dangerous, to bring these actors together in one physical place. Nevertheless, these same environments are complaining about the massive dropout numbers among their learners. Therefore, designing new intelligent systems capable of reducing these numbers becomes imperative. This paper proposes a new approach capable of identifying and assisting endangered learners experiencing difficulties by monitoring and analyzing their behavior inside the e-learning environment. By building dynamic models to follow the learners’ current situation, the proposed approach could intervene autonomously to save learners identified as struggling. Relying on distributed artificial intelligence instead of humans to closely monitor learners within distance learning environments can be very effective when identifying struggling learners. Furthermore, targeting these learners with early enough and carefully designed interventions can reduce the number of dropouts."
           ]
         }
       ]
@@ -439,12 +473,12 @@ export const cvData = {
           year: "2023",
           title: "LISS'nAP: A Peer-Advising Collaborative Learning Approach for Object-Oriented Programming Learning",
           journal: "Acta Infologica",
-          link: "https://doi.org/10.26650/acin.869786",
+          doi: "10.26650/acin.869786",
           volume: "7",
           issue: "1",
           pages: "197-207",
           abstract: [
-            "Among the existing programming paradigms, two of them are the most familiar and the most used by the majority of programers: procedural programming and object-oriented programming. To teach students programming, most existing curricula, especially academic ones, begin by teaching the basics of procedural programming, before moving on to introduce the concepts of object-oriented programming. Unfortunately, this transition is not always smooth for students, and the concepts of object-oriented programming can be perceived as problematic and confusing for some students who have trouble adjusting to the new programming mode and fail to find a decent object-oriented model for a given problem. Some scientists believe that the problem lies in the transition of vision when modeling problems from one vision that is familiar to students to a new one that is object-oriented. Some scientists think that the problem lies in the transition itself when modeling problems from a familiar vision to a new object-oriented one. Other scientists claim that the problem may not reside in the object-oriented paradigm itself, but rather in the existing tools available to teach it, such as the languages and the environments. In this article, we propose a new collaborative learning method for learning object-oriented programming, which can be also used to teach any other course that shares a similar pedagogical structure."
+            "Among the existing programming paradigms, two of them are the most familiar and the most used by the majority of programmers: procedural programming and object-oriented programming. To teach students programming, most existing curricula, especially academic ones, begin by teaching the basics of procedural programming, before moving on to introduce the concepts of object-oriented programming. Unfortunately, this transition is not always smooth for students, and the concepts of object-oriented programming can be perceived as problematic and confusing for some students who have trouble adjusting to the new programming mode and fail to find a decent object-oriented model for a given problem. Some scientists believe that the problem lies in the transition of vision when modeling problems from one vision that is familiar to students to a new one that is object-oriented. Other scientists claim that the problem may not reside in the object-oriented paradigm itself, but rather in the existing tools available to teach it, such as the languages and the environments. In this article, we propose a new collaborative learning method for learning object-oriented programming, which can be also used to teach any other course that shares a similar pedagogical structure."
           ]
 
         }
@@ -458,12 +492,12 @@ export const cvData = {
           year: "2022",
           title: "An agent-based approach to predict the behaviors of learners with difficulties inside human learning environments",
           journal: "[Doctoral dissertation, University of 8 Mai 1945 Guelma, Algeria]",
-          link: "https://dspace.univ-guelma.dz/jspui/handle/123456789/13893",
+          url: "http://dspace.univ-guelma.dz/jspui/handle/123456789/13893",
           volume: "",
           issue: "",
           pages: "",
           abstract: [
-            "During their learning process, learners may encounter learning difficulties that may affect the quality of their academic outcomes. These difficulties could be triggered by external factors such as inadequate teaching content or internal factors closely related to some learners' specific characteristics. However, rather than looking for flaws in learners, it is more effective to explore extrinsic factors such as the form and relevance of teaching pedagogical content that is more adaptable to change and improvement than learner-specific factors. Struggling learners need different forms of support to learn more effectively and, if possible, catch up with their ordinary peers in terms of academic success. Nevertheless, it is essential to identify learners with difficulties at early stages to benefit from the appropriate support. However, before that, it is imperative to determine the signs and indicators to identify these learners in the face-to-face learning context in general and in e-learning environments in particular. This research is situated in this context and focuses on the learning difficulties faced by learners when using distance learning systems, as well as the intelligent tools available to help them overcome these difficulties. The use of distributed artificial intelligence techniques and, in particular, intelligent agents can solve the problem of detecting learners' learning difficulties and offer them the appropriate support at the right time. In recent years, new intelligent tools adopting new learning theories are continually being integrated into modern learning systems through predictive modeling used as Early Warning Systems (EWS), where one can identify and predict learners at risk in a given learning unit and inform both the teacher and the learners concerned. By collecting and analyzing learners' behavior through the traces left by them and using Distributed Artificial Intelligence (DMI) algorithms such as Multi-Agent Systems (MAS), it is possible to model, track, and monitor separately the current or even future behavior of each learner and identify which of them are doing well and which will face the likely difficulties providing valuable time to intervene and help these learners. Learners. To achieve these goals, a set of cognitive agents have been designed and implemented to detect learners' difficulties on the one hand and predict learners' failure or success on the other hand based on their behaviors. Prototypes validating the ideas proposed in this research work were developed and tested under real learning conditions. The results obtained are considered very promising and very encouraging."
+            "During their learning process, learners may encounter learning difficulties that may affect the quality of their academic outcomes. These difficulties could be triggered by external factors such as inadequate teaching content or internal factors closely related to some learners' specific characteristics. However, rather than looking for flaws in learners, it is more effective to explore extrinsic factors such as the form and relevance of teaching pedagogical content that is more adaptable to change and improvement than learner-specific factors. Struggling learners need different forms of support to learn more effectively and, if possible, catch up with their ordinary peers in terms of academic success. Nevertheless, it is essential to identify learners with difficulties at early stages to benefit from the appropriate support. However, before that, it is imperative to determine the signs and indicators to identify these learners in the face-to-face learning context in general and in e-learning environments in particular. This research is situated in this context and focuses on the learning difficulties faced by learners when using distance learning systems, as well as the intelligent tools available to help them overcome these difficulties. The use of distributed artificial intelligence techniques and, in particular, intelligent agents can solve the problem of detecting learners' learning difficulties and offer them the appropriate support at the right time. In recent years, new intelligent tools adopting new learning theories are continually being integrated into modern learning systems through predictive modeling used as Early Warning Systems (EWS), where one can identify and predict learners at risk in a given learning unit and inform both the teacher and the learners concerned. By collecting and analyzing learners' behavior through the traces left by them and using Distributed Artificial Intelligence (DAI) algorithms such as Multi-Agent Systems (MAS), it is possible to model, track, and monitor separately the current or even future behavior of each learner and identify which of them are doing well and which will face the likely difficulties providing valuable time to intervene and help these learners. To achieve these goals, a set of cognitive agents have been designed and implemented to detect learners' difficulties on the one hand and predict learners' failure or success on the other hand based on their behaviors. Prototypes validating the ideas proposed in this research work were developed and tested under real learning conditions. The results obtained are considered very promising and very encouraging."
           ]
         },
                 {
@@ -471,7 +505,7 @@ export const cvData = {
           year: "2016",
           title: "Behavior control of an adaptive multi-agent system (Maîtrise du comportement d'un Système Multi-agents adaptatif)",
           journal: "[Master's thesis, University of 8 Mai 1945 Guelma, Algeria]",
-          link: "https://dspace.univ-guelma.dz/jspui/handle/123456789/5410",
+          url: "http://dspace.univ-guelma.dz:8080/xmlui/bitstream/handle/123456789/5410/boudjehem",
           volume: "",
           issue: "",
           pages: "",
@@ -487,14 +521,14 @@ export const cvData = {
           volume: "",
           issue: "",
           pages: "",
-          // link: "http://dspace.univ-guelma.dz:8080/xmlui/bitstream/handle/123456789/5410/boudjehem",
+          url: "", // TODO(url): no online copy known for the engineer's thesis
           abstract: [
             ""
           ]
         }
       ]
     }
-  ],
+  ] as { type: string; items: Publication[] }[],
   conferences: [
       {
           year: "2025",
@@ -569,7 +603,7 @@ export const cvData = {
     },
     {
       year: "2022",
-      authors: "Abda, Y., Mehnaoui, Z., Boudjehem, R., & Lafifi, Y.",
+      authors: "Abda, Y., Mehenaoui, Z., Boudjehem, R., & Lafifi, Y.",
       title: "A study on the factors affecting the quality of learning content in the context of e-learning",
       event: "MOAD'2022: Colloque International: Méthodes et Outils d'Aide à la Décision",
       place: "University of Bejaia, Algeria",
@@ -600,7 +634,7 @@ export const cvData = {
     },
     {
       year: "2019",
-      authors: "Lafifi, Y., Boudjehem, R., Benoughiden, R., & Mehnaoui, Z",
+      authors: "Lafifi, Y., Boudjehem, R., Benoughiden, R., & Mehenaoui, Z",
       title: "LISP(P): A new pedagogical approach for learning mathematics in Colleges",
       event: "The 1st International Conference on Innovative Trends in Computer Science (CITCS'2019)",
       place: "University of 8 Mai 1945 Guelma, Algeria",
@@ -633,7 +667,7 @@ export const cvData = {
     }
   ],
   languages: [
-    "Arabic (native)", "French (fluent)", "English (fluent)"
+    "Arabic (native)", "French (B2, TCF)", "English (fluent)"
   ],
   certificates: [
     "TCF Certificate (Test of French Knowledge), Level B2, French Cultural Center – Annaba (2006)"

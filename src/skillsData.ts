@@ -27,7 +27,6 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: "LaTeX", icon: "fas fa-file-code" },
       { name: "Markdown", icon: "fab fa-markdown" },
-      { name: "HTML5", icon: "fab fa-html5" },
       { name: "XML", icon: "fas fa-code" },
       { name: "BibTeX", icon: "fas fa-quote-left" },
     ],
@@ -49,12 +48,8 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: "HTML5", icon: "fab fa-html5" },
       { name: "CSS3", icon: "fab fa-css3-alt" },
-      { name: "JavaScript", icon: "fab fa-js-square" },
-      { name: "React", icon: "fab fa-react" },
       { name: "Vue.js", icon: "fab fa-vuejs" },
       { name: "Node.js", icon: "fab fa-node-js" },
-      { name: "Bootstrap", icon: "fab fa-bootstrap" },
-      { name: "jQuery", icon: "fas fa-dollar-sign" },
       { name: "JSP", icon: "fab fa-java" },
       { name: "Classic ASP", icon: "fab fa-microsoft" },
     ],
@@ -85,11 +80,21 @@ export const skillGroups: SkillGroup[] = [
       { name: "Bootstrap", icon: "fab fa-bootstrap" },
       { name: "Express.js", icon: "fas fa-shipping-fast" },
       { name: "React", icon: "fab fa-react" },
-      { name: "Angular", icon: "fab fa-angular" },
+      { name: "Angular", icon: "fab fa-angular" }, // TODO(skills): keep Angular? Remove if not actually used.
       { name: "Java RMI", icon: "fab fa-java" },
       { name: "Pandas", icon: "fas fa-paw" },
       { name: "NumPy", icon: "fas fa-calculator" },
       { name: "Scikit-learn", icon: "fas fa-atom" },
+      { name: "PyTorch", icon: "fas fa-fire" },
+    ],
+  },
+  {
+    title: "Parallel & High Performance Computing",
+    icon: "fas fa-server",
+    items: [
+      { name: "MPI", icon: "fas fa-network-wired" },
+      { name: "OpenMP", icon: "fas fa-microchip" },
+      { name: "CUDA", icon: "fas fa-bolt" },
     ],
   },
   {
@@ -98,7 +103,6 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: "Adobe Photoshop", icon: "fas fa-image" },
       { name: "GIMP", icon: "fas fa-paintbrush" },
-      { name: "3D Studio Max", icon: "fas fa-cubes" },
       { name: "Blender", icon: "fas fa-cube" },
     ],
   },
@@ -188,17 +192,17 @@ export const skillGroups: SkillGroup[] = [
       { name: "IntelliJ IDEA", icon: "fas fa-lightbulb" },
       { name: "Eclipse", icon: "fas fa-circle" },
       { name: "Overleaf", icon: "ai ai-overleaf" },
-      { name: "EndNote", icon: "fas fa-book-medical" },
+      { name: "Slidev", icon: "fas fa-person-chalkboard" },
     ],
   },
   {
     title: "Cloud & DevOps",
     icon: "fas fa-cloud",
     items: [
-      { name: "AWS", icon: "fab fa-aws" },
-      { name: "Azure", icon: "fab fa-microsoft" },
-      { name: "Google Cloud", icon: "fab fa-google" },
-      { name: "Jenkins", icon: "fas fa-hammer" },
+      { name: "AWS", icon: "fab fa-aws" }, // TODO(skills): keep AWS? Remove if not actually used.
+      { name: "Azure", icon: "fab fa-microsoft" }, // TODO(skills): keep Azure? Remove if not actually used.
+      { name: "Google Cloud", icon: "fab fa-google" }, // TODO(skills): keep Google Cloud? Remove if not actually used.
+      { name: "Jenkins", icon: "fas fa-hammer" }, // TODO(skills): keep Jenkins? Remove if not actually used.
       { name: "GitHub Actions", icon: "fab fa-github" },
       { name: "CI/CD", icon: "fas fa-sync-alt" },
     ],
@@ -207,9 +211,9 @@ export const skillGroups: SkillGroup[] = [
     title: "Project Management",
     icon: "fas fa-project-diagram",
     items: [
-      { name: "Jira", icon: "fab fa-jira" },
+      { name: "Jira", icon: "fab fa-jira" }, // TODO(skills): keep Jira? Remove if not actually used.
       { name: "Trello", icon: "fab fa-trello" },
-      { name: "Asana", icon: "fas fa-om" },
+      { name: "Asana", icon: "fas fa-om" }, // TODO(skills): keep Asana? Remove if not actually used.
       { name: "Agile/Scrum", icon: "fas fa-users" },
       { name: "Kanban", icon: "fas fa-columns" },
     ],
