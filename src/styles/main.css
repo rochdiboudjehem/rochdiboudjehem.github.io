@@ -421,6 +421,12 @@ a:hover {
   color: var(--text-muted);
 }
 
+.section-intro {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-meta);
+  color: var(--text-muted);
+}
+
 .pub-link i {
   color: var(--text-muted);
 }

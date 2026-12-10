@@ -79,7 +79,7 @@ function usePrintExpand() {
 const icon = (id: (typeof sections)[number]["id"]) => sections.find((s) => s.id === id)!.icon;
 
 function App() {
-    const { personal, contacts, social, education, experience, projects, publications, conferences, languages, certificates, other } = cvData;
+    const { personal, contacts, social, education, experience, teaching, projects, publications, conferences, languages, certificates, other } = cvData;
 
     useHashSection();
     usePrintExpand();
@@ -162,6 +162,15 @@ function App() {
                         <ul className="timeline">
                             {sortByPeriodDesc(experience).map((exp, i) => (
                                 <ExperienceItem key={i} exp={exp} />
+                            ))}
+                        </ul>
+                    </CVSection>
+
+                    <CVSection id="teaching" icon={icon("teaching")} title="Teaching">
+                        <p className="section-intro">{teaching.intro}</p>
+                        <ul className="chips">
+                            {teaching.courses.map((c) => (
+                                <li key={c} className="chip">{c}</li>
                             ))}
                         </ul>
                     </CVSection>

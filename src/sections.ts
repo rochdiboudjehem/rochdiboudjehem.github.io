@@ -2,6 +2,7 @@
 export const sections = [
   { id: "education", label: "Education", icon: "fa-graduation-cap" },
   { id: "experience", label: "Experience", icon: "fa-briefcase" },
+  { id: "teaching", label: "Teaching", icon: "fa-chalkboard-user" },
   { id: "projects", label: "Projects", icon: "fa-diagram-project" },
   { id: "skills", label: "Skills", icon: "fa-code" },
   { id: "publications", label: "Publications", icon: "fa-book" },

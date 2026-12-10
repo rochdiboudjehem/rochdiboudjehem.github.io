@@ -108,9 +108,7 @@ export const cvData = {
             title: "Associate Professor",
             place: "Univ. Guelma",
             placeDetails: "University of 8 May 1945 Guelma, Algeria",
-            details: [
-                "High Performance Computing (ING 4)"
-            ]
+            details: []
         },
         {
             period: "2024-2025",
@@ -118,12 +116,7 @@ export const cvData = {
             title: "Assistant Professor",
             place: "Univ. Guelma",
             placeDetails: "University of 8 May 1945 Guelma, Algeria",
-            details: [
-                "Data Mining",
-                "Object Oriented Programming (Java)",
-                "Compilation",
-                "Computer Architecture 2"
-            ]
+            details: []
         },
         {
             period: "2003-2024",
@@ -131,23 +124,7 @@ export const cvData = {
             title: "Part-time University Lecturer",
             place: "University of Guelma",
             placeDetails: "University of 8 May 1945 Guelma, Algeria",
-            details: [
-                "Object Oriented Programming (Java)",
-                "Logic and Foundations of Computer Science",
-                "Web Design (PHP)",
-                "Office & Web Technology",
-                "Machine Architecture",
-                "Information Systems",
-                "Algorithmic (Pascal)",
-                "Mathematical Programming Tool",
-                "Algorithms And Data Structures (1, 2 and 3)",
-                "Scientific Research Methodologies",
-                "Language Theory and Compilation",
-                "Distributed Information Systems",
-                "Distributed Algorithms and Data Structures",
-                "Operating Systems (1 and 2)",
-                "Databases"
-            ]
+            details: []
         },
         {
             period: "2008-2024",
@@ -301,7 +278,65 @@ export const cvData = {
             ]
         }
     ],
+  // All university courses in one list (the per-position course lists were removed).
+  teaching: {
+    intro: "Teaching activities as courses, tutorial classes and practical work (labs), in person and online, including:",
+    courses: [
+      "High Performance Computing",
+      "Computer Architecture",
+      "Machine Structure",
+      "Data Mining",
+      "Entrepreneurship",
+      "Creation and Management of Enterprise",
+      "Theory of Languages",
+      "Object-Oriented Programming (Java)",
+      "Logic and Foundations of Computer Science",
+      "Web Design (PHP)",
+      "Office & Web Technology",
+      "Information Systems",
+      "Mathematical Programming Tool",
+      "Algorithms and Data Structures",
+      "Scientific Research Methodologies",
+      "Language Theory and Compilation",
+      "Distributed Information Systems",
+      "Distributed Algorithms and Data Structures",
+      "Operating Systems",
+      "Databases",
+    ],
+  },
     projects: [
+        {
+            period: "2026",
+            elapsedTime: "",
+            title: "Professional Bachelor's Degree Projects Supervision",
+            details: [
+                "Licence Professionnelle – Réseaux et Technologies Web (Professional Bachelor's Degree in Networks and Web Technologies):",
+                "1. 2026: \"Design and Development of a Digital Platform to Connect Clients and Independent Workers\", Hamida Islam, Brik Mouaadh, Djemili Djassem Chiheb Eddine.",
+                "2. 2026: \"Design and Development of an Intelligent Document Assistant Using Retrieval-Augmented Generation (RAG)\", Algérie Télécom, Direction Opérationnelle des Télécommunications de Tébessa. Khemikhem Mohamed Islem, Ghoul Ahmed.",
+                "3. 2026: \"Conception and Implementation of a Web-Based Medical Office Management Application\", Benkacem Hani."
+            ]
+        },
+        {
+            period: "2025",
+            elapsedTime: "",
+            title: "Bachelor's Degree Projects Supervision",
+            details: [
+                "Licence – Bachelor's Degree in Computer Science:",
+                "1. 2025: \"Web Platform for Tender Management and Real-Time Project Monitoring in the Construction Industry\", Cheraitia Anis, Boucherit Abdelbadia.",
+                "2. 2025: \"AttendEase: An Attendance Management System\", Bendjema Ahmed Amine, Legrini Yehya.",
+                "3. 2025: \"Web Platform for Repair Management and Real-Time Monitoring for Maintenance Workshops\", Chehida Yehya, Boulmoukh Mohamed."
+            ]
+        },
+        {
+            period: "2020",
+            elapsedTime: "",
+            title: "Master's Degree Projects Co-Supervision",
+            details: [
+                "Master – Sciences et Technologies de l'Information et de la Communication (co-supervised with Pr. Lafifi Yacine):",
+                "1. 2020: \"Un système de tutorat intelligent et adaptatif pour soutenir les étudiants dans les établissements de l'enseignement supérieur\", Belfarhi Halima.",
+                "2. 2020: \"Une nouvelle méthode d'apprentissage collaboratif en ligne de la programmation orientée objet\", Benyounes Ali."
+            ]
+        },
         {
             period: "2017-2022",
             elapsedTime: "5 years",
